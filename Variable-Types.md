@@ -46,7 +46,7 @@ _IsFalsy(): use [Object.IsFalsy()](#objectisfalsy) function_
 - **Map**: `len(map) == 0`
 - **ImmutableMap**: `len(map) == 0`
 - **Error**: `true` _(Error is always falsy)_
-- **Undefined**: `true` _(Error is always falsy)_
+- **Undefined**: `true` _(Undefined is always falsy)_
 
 ## Type Conversion Builtin Functions
 
