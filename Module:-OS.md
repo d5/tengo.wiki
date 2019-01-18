@@ -110,3 +110,14 @@ proc.wait()
 - `wait() => ProcessState/error`: port of `os.Process.Wait` function
 
 ## ProcessState Functions
+
+```golang
+proc := start_process("app", ["arg1", "arg2"], "dir", [])
+stat := proc.wait()
+pid := stat.pid()
+```
+
+- `exited() => bool`: port of `os.ProcessState.Exited` function
+- `pid() => int`: port of `os.ProcessState.Pid` function
+- `string() => string`: port of `os.ProcessState.String` function
+- `success() => bool`: port of `os.ProcessState.Success` function
