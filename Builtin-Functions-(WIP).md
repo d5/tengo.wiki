@@ -43,6 +43,16 @@ print(v3[1]) // "2"; 'v3' not affected by 'v1'
 
 ## char
 
+## is_string
+
+## is_int
+
+## is_bool
+
+## is_float
+
+## is_char
+
 ## is_error
 
 ## is_undefined
