@@ -1,5 +1,3 @@
-# Variable Types
-
 ## Primitive Types
 - **Int**: signed 64bit integer
 - **String**: string
