@@ -1,5 +1,3 @@
-# Builtin Functions
-
 ## print
 
 Prints a string representation of the given variable to the standard output.
