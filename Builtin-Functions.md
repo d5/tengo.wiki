@@ -43,7 +43,14 @@ v = append(v, 2, 3) // v == [1, 2, 3]
 Tries to convert an object to string object. See [this](https://github.com/d5/tengo/wiki/Variable-Types) for more details on type conversion.
 
 ```golang
-v := string(123) //  v == "123"
+x := string(123) //  v == "123"
+```
+
+Optionally it can take the second argument, which will be returned if the first argument cannot be converted to string. Note that the second argument does not have to be string.
+
+```golang
+v = string(undefined, "foo")  // v == "foo"
+v = string(undefined, false)  // v == false 
 ```
 
 ## int
@@ -52,6 +59,13 @@ Tries to convert an object to int object. See [this](https://github.com/d5/tengo
 
 ```golang
 v := int("123") //  v == 123
+```
+
+Optionally it can take the second argument, which will be returned if the first argument cannot be converted to int. Note that the second argument does not have to be int.
+
+```golang
+v = int(undefined, 10)    // v == 10
+v = int(undefined, false) // v == false 
 ```
 
 ## bool
@@ -70,6 +84,13 @@ Tries to convert an object to float object. See [this](https://github.com/d5/ten
 v := float("19.84") //  v == 19.84
 ```
 
+Optionally it can take the second argument, which will be returned if the first argument cannot be converted to float. Note that the second argument does not have to be float.
+
+```golang
+v = float(undefined, 19.84)    // v == 19.84
+v = float(undefined, false)    // v == false 
+```
+
 ## char
 
 Tries to convert an object to char object. See [this](https://github.com/d5/tengo/wiki/Variable-Types) for more details on type conversion.
@@ -78,12 +99,26 @@ Tries to convert an object to char object. See [this](https://github.com/d5/teng
 v := char(89) //  v == 'Y'
 ```
 
+Optionally it can take the second argument, which will be returned if the first argument cannot be converted to float. Note that the second argument does not have to be float.
+
+```golang
+v = char(undefined, 'X')    // v == 'X'
+v = char(undefined, false)  // v == false 
+```
+
 ## bytes
 
 Tries to convert an object to bytes object. See [this](https://github.com/d5/tengo/wiki/Variable-Types) for more details on type conversion.
 
 ```golang
 v := bytes("foo") //  v == [102 111 111]
+```
+
+Optionally it can take the second argument, which will be returned if the first argument cannot be converted to float. Note that the second argument does not have to be float.
+
+```golang
+v = bytes(undefined, bytes("foo"))    // v == bytes("foo")
+v = bytes(undefined, false)           // v == false 
 ```
 
 If you pass an int to `bytes()` function, it will create a new byte object with the given size.
