@@ -56,6 +56,7 @@ _IsFalsy(): use [Object.IsFalsy()](#objectisfalsy) function_
 - `float(x)`: tries to convert `x` into float; returns `undefined` if failed
 - `char(x)`: tries to convert `x` into char; returns `undefined` if failed
 - `bytes(x)`: tries to convert `x` into bytes; returns `undefined` if failed
+  - `bytes()` will return an empty bytes variable
 
 ## Type Checking Builtin Functions
 
