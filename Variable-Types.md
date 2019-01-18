@@ -11,7 +11,7 @@
 - **Error**: an error with underlying Object value of any type
 - **Undefined**: undefined
 
-## Type Coercion Table
+## Type Conversion/Coercion Table
 |src\dst  |Int      |String        |Float    |Bool      |Char   |Bytes  |Array  |Map    |IMap|Error  |Undefined|
 | :---:   | :---:   | :---:        | :---:   | :---:    | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 |Int      |   -     |_strconv_     |int(v)   |!IsFalsy()| rune(v)|**X**|**X**|**X**|**X**|**X**|**X**|
