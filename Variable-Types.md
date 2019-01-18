@@ -30,7 +30,7 @@ _**X**: No conversion; Typed value functions for `script.Variable` will return z
 
 _strconv: converted using Go's conversion functions from `strconv` package._
 
-_IsFalsy(): use Object.IsFalsy() function_
+_IsFalsy(): use [Object.IsFalsy()](#objectisfalsy) function_
 
 ## Object.IsFalsy()
 
