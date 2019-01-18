@@ -7,7 +7,7 @@
 - **Bytes**: byte array (`[]byte` in Go)
 - **Array**: objects array (`[]Object` in Go)
 - **Map**: objects map with string keys (`map[string]Object` in Go)
-- **ImmutableMap**: objects array (`map[string]Object` in Go)
+- **ImmutableMap**: immutable object map with string keys (`map[string]Object` in Go)
 - **Error**: an error with underlying Object value of any type
 - **Undefined**: undefined
 
