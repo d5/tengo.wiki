@@ -33,26 +33,95 @@ print(v3[1]) // "2"; 'v3' not affected by 'v1'
 
 ## append
 
+Appends object(s) to an array (first argument) and returns a new array object. (Like Go's `append` builtin.) Currently, this function takes array type only.
+
+```golang
+v := [1]
+v = append(v, 2, 3) // v == [1, 2, 3]
+```
+
 ## string
+
+Tries to convert an object to string object. See [this](https://github.com/d5/tengo/wiki/Variable-Types) for more details on type conversion.
+
+```golang
+v := string(123) //  v == "123"
+```
 
 ## int
 
+Tries to convert an object to int object. See [this](https://github.com/d5/tengo/wiki/Variable-Types) for more details on type conversion.
+
+```golang
+v := int("123") //  v == 123
+```
+
 ## bool
+
+Tries to convert an object to bool object. See [this](https://github.com/d5/tengo/wiki/Variable-Types) for more details on type conversion.
+
+```golang
+v := bool(1) //  v == true
+```
 
 ## float
 
+Tries to convert an object to float object. See [this](https://github.com/d5/tengo/wiki/Variable-Types) for more details on type conversion.
+
+```golang
+v := float("19.84") //  v == 19.84
+```
+
 ## char
+
+Tries to convert an object to char object. See [this](https://github.com/d5/tengo/wiki/Variable-Types) for more details on type conversion.
+
+```golang
+v := char(89) //  v == 'Y'
+```
+
+## bytes
+
+Tries to convert an object to bytes object. See [this](https://github.com/d5/tengo/wiki/Variable-Types) for more details on type conversion.
+
+```golang
+v := bytes("foo") //  v == [102 111 111]
+```
+
+If you pass an int to `bytes()` function, it will create a new byte object with the given size.
+
+```golang
+v := bytes(100)
+```
 
 ## is_string
 
+Returns `true` if the object is string. Or it returns `false`.
+
 ## is_int
+
+Returns `true` if the object is int. Or it returns `false`.
 
 ## is_bool
 
+Returns `true` if the object is bool. Or it returns `false`.
+
 ## is_float
+
+Returns `true` if the object is float. Or it returns `false`.
 
 ## is_char
 
+Returns `true` if the object is char. Or it returns `false`.
+
+## is_bytes
+
+Returns `true` if the object is bytes. Or it returns `false`.
+
 ## is_error
 
+Returns `true` if the object is error. Or it returns `false`.
+
 ## is_undefined
+
+Returns `true` if the object is undefined. Or it returns `false`.
