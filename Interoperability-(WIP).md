@@ -146,7 +146,7 @@ type Callable interface {
 
 Any types that implement [Callable](https://godoc.org/github.com/d5/tengo/objects#Callable) interface (in addition to Object interface), values of such types can be used as if they are functions. 
 
-Using Time example again:
+To make `Time` a callable value, add Call method to the previous implementation:
 
 ```golang
 func (t *Time) Call(args ...objects.Object) (ret objects.Object, err error) {
@@ -163,7 +163,7 @@ func (t *Time) Call(args ...objects.Object) (ret objects.Object, err error) {
 }
 ```
 
-Now Time values can be "called" like this:
+Now `Time` values can be "called" like this:
 
 ```golang
 s := script.New([]byte(`
