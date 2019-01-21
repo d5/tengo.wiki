@@ -77,14 +77,20 @@ func (t *Time) BinaryOp(op token.Token, rhs objects.Object) (objects.Object, err
 	case *Time:
 		switch op {
 		case token.Sub:
-			return &objects.Int{Value: t.Value.Sub(rhs.Value).Nanoseconds()}, nil
+			return &objects.Int{
+				Value: t.Value.Sub(rhs.Value).Nanoseconds(),
+			}, nil
 		}
 	case *objects.Int:
 		switch op {
 		case token.Add:
-			return &Time{Value: t.Value.Add(time.Duration(rhs.Value))}, nil
+			return &Time{
+				Value: t.Value.Add(time.Duration(rhs.Value)),
+			}, nil
 		case token.Sub:
-			return &Time{Value: t.Value.Add(-time.Duration(rhs.Value))}, nil
+			return &Time{
+				Value: t.Value.Add(-time.Duration(rhs.Value)),
+			}, nil
 		}
 	}
 
@@ -127,14 +133,54 @@ if err != nil {
 	panic(err)
 }
 
-fmt.Println(c.Get("b"))
-// Output: 10000
+fmt.Println(c.Get("b")) // "10000"
 ```
 
 ### Callable Types
 
-If the type implements [Callable](https://godoc.org/github.com/d5/tengo/objects#Callable) interface, Tengo runtime will treat the value of such type as if it's fun
+```golang
+type Callable interface {
+	Call(args ...Object) (ret Object, err error)
+}
+```
+
+Any types that implement [Callable](https://godoc.org/github.com/d5/tengo/objects#Callable) interface (in addition to Object interface), values of such types can be used as if they are functions. 
+
+Using Time example again:
 
 ```golang
-Call(args ...Object) (ret Object, err error)
+func (t *Time) Call(args ...objects.Object) (ret objects.Object, err error) {
+	if len(args) != 1 {
+		return nil, objects.ErrWrongNumArguments
+	}
+
+	format, ok := objects.ToString(args[0])
+	if !ok {
+		return nil, objects.ErrInvalidTypeConversion
+	}
+
+	return &objects.String{Value: t.Value.Format(format)}, nil
+}
+```
+
+Now Time values can be "called" like this:
+
+```golang
+s := script.New([]byte(`
+	a := currentTime + 10000  // Time + Int = Time
+	b := a("15:04:05")        // call 'a'
+`))
+
+// add Time value 'currentTime'
+err := s.Add("currentTime", &Time{Value: time.Now()}) 
+if err != nil {
+	panic(err)
+}
+
+c, err := s.Run()
+if err != nil {
+	panic(err)
+}
+
+fmt.Println(c.Get("b")) // something like "21:15:27"
 ```
