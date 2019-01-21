@@ -1,6 +1,6 @@
 ## Tengo Objects
 
-All object types in Tengo implement [Object](https://godoc.org/github.com/d5/tengo/objects#Object) interface. The following runtime types implement Object interface.
+All object types in Tengo implement [Object](https://godoc.org/github.com/d5/tengo/objects#Object) interface. The following runtime types implement Object interface too.
 
 - Primitive value types: [Int](https://godoc.org/github.com/d5/tengo/objects#Int), [String](https://godoc.org/github.com/d5/tengo/objects#String), [Float](https://godoc.org/github.com/d5/tengo/objects#Float), [Bool](https://godoc.org/github.com/d5/tengo/objects#ArrayIterator), [Char](https://godoc.org/github.com/d5/tengo/objects#Char), [Bytes](https://godoc.org/github.com/d5/tengo/objects#Bytes)
 - Composite value types: [Array](https://godoc.org/github.com/d5/tengo/objects#Array), [Map](https://godoc.org/github.com/d5/tengo/objects#Map), [ImmutableMap](https://godoc.org/github.com/d5/tengo/objects#ImmutableMap)
