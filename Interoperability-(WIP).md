@@ -1,6 +1,14 @@
 ## Tengo Objects
 
-In Tengo, all object types implement [Object](https://godoc.org/github.com/d5/tengo/objects#Object) interface. That means 
+All object types in Tengo implement [Object](https://godoc.org/github.com/d5/tengo/objects#Object) interface. The following runtime types implement Object interface.
+
+- Primitive value types: [Int](https://godoc.org/github.com/d5/tengo/objects#Int), [String](https://godoc.org/github.com/d5/tengo/objects#String), [Float](https://godoc.org/github.com/d5/tengo/objects#Float), [Bool](https://godoc.org/github.com/d5/tengo/objects#ArrayIterator), [Char](https://godoc.org/github.com/d5/tengo/objects#Char), [Bytes](https://godoc.org/github.com/d5/tengo/objects#Bytes)
+- Composite value types: [Array](https://godoc.org/github.com/d5/tengo/objects#Array), [Map](https://godoc.org/github.com/d5/tengo/objects#Map), [ImmutableMap](https://godoc.org/github.com/d5/tengo/objects#ImmutableMap)
+- Functions: [CompiledFunction](https://godoc.org/github.com/d5/tengo/objects#CompiledFunction), [BuiltinFunction](https://godoc.org/github.com/d5/tengo/objects#BuiltinFunction), [UserFunction](https://godoc.org/github.com/d5/tengo/objects#UserFunction)
+- [Iterators](https://godoc.org/github.com/d5/tengo/objects#Iterator): [StringIterator](https://godoc.org/github.com/d5/tengo/objects#StringIterator), [ArrayIterator](https://godoc.org/github.com/d5/tengo/objects#ArrayIterator), [MapIterator](https://godoc.org/github.com/d5/tengo/objects#MapIterator), [ImmutableMapIterator](https://godoc.org/github.com/d5/tengo/objects#ImmutableMapIterator)
+- [Error](https://godoc.org/github.com/d5/tengo/objects#Error)
+- [Undefined](https://godoc.org/github.com/d5/tengo/objects#Undefined)
+- Other internal objects: [Closure](https://godoc.org/github.com/d5/tengo/objects#Closure), [CompiledModule](https://godoc.org/github.com/d5/tengo/objects#CompiledModule), [Break](https://godoc.org/github.com/d5/tengo/objects#Break), [Continue](https://godoc.org/github.com/d5/tengo/objects#Continue), [ReturnValue](https://godoc.org/github.com/d5/tengo/objects#ReturnValue)
 
 ### Object Iterface
 
@@ -45,19 +53,83 @@ Copy() Object
 
 Copy method should a _new_ copy of the same object. All primitive and composite value types implement this method to return a deep-copy of the value, which is recommended for other user types _(as `copy` builtin function uses this Copy method)_, but, it's not a strict requirement by the runtime.
 
-### Runtime Types
-
-- Primitive value types: [Int](https://godoc.org/github.com/d5/tengo/objects#Int), [String](https://godoc.org/github.com/d5/tengo/objects#String), [Float](https://godoc.org/github.com/d5/tengo/objects#Float), [Bool](https://godoc.org/github.com/d5/tengo/objects#ArrayIterator), [Char](https://godoc.org/github.com/d5/tengo/objects#Char), [Bytes](https://godoc.org/github.com/d5/tengo/objects#Bytes)
-- Composite value types: [Array](https://godoc.org/github.com/d5/tengo/objects#Array), [Map](https://godoc.org/github.com/d5/tengo/objects#Map), [ImmutableMap](https://godoc.org/github.com/d5/tengo/objects#ImmutableMap)
-- Functions: [CompiledFunction](https://godoc.org/github.com/d5/tengo/objects#CompiledFunction), [BuiltinFunction](https://godoc.org/github.com/d5/tengo/objects#BuiltinFunction), [UserFunction](https://godoc.org/github.com/d5/tengo/objects#UserFunction)
-- [Iterators](https://godoc.org/github.com/d5/tengo/objects#Iterator): [StringIterator](https://godoc.org/github.com/d5/tengo/objects#StringIterator), [ArrayIterator](https://godoc.org/github.com/d5/tengo/objects#ArrayIterator), [MapIterator](https://godoc.org/github.com/d5/tengo/objects#MapIterator), [ImmutableMapIterator](https://godoc.org/github.com/d5/tengo/objects#ImmutableMapIterator)
-- [Error](https://godoc.org/github.com/d5/tengo/objects#Error)
-- [Undefined](https://godoc.org/github.com/d5/tengo/objects#Undefined)
-- Other internal objects: [Closure](https://godoc.org/github.com/d5/tengo/objects#Closure), [CompiledModule](https://godoc.org/github.com/d5/tengo/objects#CompiledModule), [Break](https://godoc.org/github.com/d5/tengo/objects#Break), [Continue](https://godoc.org/github.com/d5/tengo/objects#Continue), [ReturnValue](https://godoc.org/github.com/d5/tengo/objects#ReturnValue)
-
 ### User Types
 
-To extend 
+Basically Tengo runtime treats and manages both the runtime types and user types exactly the same way as long as they implement Object interface. You can add values of the custom user types (via either [Script.Add](https://godoc.org/github.com/d5/tengo/script#Script.Add) method or by directly manipulating the symbol table and the global variables), and, use them directly in Tengo code.
+
+Here's an example user type, `Time`:
+
+```golang
+type Time struct {
+	Value time.Time
+}
+
+func (t *Time) TypeName() string {
+	return "time"
+}
+
+func (t *Time) String() string {
+	return t.Value.Format(time.RFC3339)
+}
+
+func (t *Time) BinaryOp(op token.Token, rhs objects.Object) (objects.Object, error) {
+	switch rhs := rhs.(type) {
+	case *Time:
+		switch op {
+		case token.Sub:
+			return &objects.Int{Value: t.Value.Sub(rhs.Value).Nanoseconds()}, nil
+		}
+	case *objects.Int:
+		switch op {
+		case token.Add:
+			return &Time{Value: t.Value.Add(time.Duration(rhs.Value))}, nil
+		case token.Sub:
+			return &Time{Value: t.Value.Add(-time.Duration(rhs.Value))}, nil
+		}
+	}
+
+	return nil, objects.ErrInvalidOperator
+}
+
+func (t *Time) IsFalsy() bool {
+	return t.Value.IsZero()
+}
+
+func (t *Time) Equals(o objects.Object) bool {
+	if o, ok := o.(*Time); ok {
+		return t.Value.Equal(o.Value)
+	}
+
+	return false
+}
+
+func (t *Time) Copy() objects.Object {
+	return &Time{Value: t.Value}
+}
+```
+
+Now the Tengo runtime recognizes `Time` type, and, any `Time` values can be used directly in the Tengo code:
+
+```golang
+s := script.New([]byte(`
+	a := currentTime + 10000  // Time + Int = Time
+	b := a - currentTime      // Time - Time = Int
+`))
+
+// add Time value 'currentTime'
+err := s.Add("currentTime", &Time{Value: time.Now()}) 
+if err != nil {
+	panic(err)
+}
+
+c, err := s.Run()
+if err != nil {
+	panic(err)
+}
+
+fmt.Println(c.Get("b"))
+// Output: 10000
+```
 
 ### Callable Types
 
