@@ -192,3 +192,7 @@ fmt.Println(c.Get("b")) // something like "21:15:27"
 ## Compiler and VM
 
 ...
+
+## Sandbox Environments
+
+...
