@@ -45,7 +45,7 @@ IsFalsy method should return true if the underlying value is considered to be [f
 Equals(o Object) bool
 ```
 
-Equals method should return true if the underlying value is considered to be equal to the underlying value of another object `o`.
+Equals method should return true if the underlying value is considered to be equal to the underlying value of another object `o`. When comparing values of different types, the runtime does not guarantee or force anything, but, it's generally a good idea to make the result consistent. For example, a custom integer type may return true when comparing against String value, but, it should return the same result for the same inputs.
 
 ```golang
 Copy() Object
