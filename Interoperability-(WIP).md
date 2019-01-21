@@ -23,21 +23,27 @@ In Tengo, a type can overload binary operators (`+`, `-`, `*`, `/`, `%`, `&`, `|
 
 **Error value vs runtime error**
 
-If the method returns an error `err`, it will be treated as a run-time error, which will halt the execution (`VM.Run()`) and will return the error to the user. For example, the most runtime type implementations returns `ErrInvalidOperator` error when the given operator is not supported by the type.
+If BinaryOp method returns an error `err` (the second return value), it will be treated as a run-time error, which will halt the execution (`VM.Run() error`) and will return the error to the user. All runtime type implementations, for example, will return an `ErrInvalidOperator` error when the given operator is not supported by the type. 
 
-You can instead return an `Error` object as its result (`res`), which is generally better as Tengo is a dynamically typed language.
+Alternatively the method can return an `Error` value as its result `res` (the first return value), which will not halt the runtime and will be treated like any other values. As a dynamically typed language, the receiver (another expression or statement) can determine how to translate `Error` value returned from binary operator expression. 
 
 ```golang
 IsFalsy() bool
 ```
 
+IsFalsy method should return true if the underlying value is considered to be [falsy](https://github.com/d5/tengo/wiki/Variable-Types#objectisfalsy).
+
 ```golang
 Equals(o Object) bool
 ```
 
+Equals method should return true if the underlying value is considered to be equal to the underlying value of another object `o`.
+
 ```golang
 Copy() Object
 ```
+
+Copy method should a _new_ copy of the same object. All primitive and composite value types implement this method to return a deep-copy of the value, which is recommended for other user types _(as `copy` builtin function uses this Copy method)_, but, it's not strictly required by the runtime. 
 
 ### Runtime Types
 
