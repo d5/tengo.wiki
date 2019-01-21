@@ -1,6 +1,6 @@
 ## Tengo Objects
 
-In Tengo, all object types implement [Object]() interface. That means 
+In Tengo, all object types implement [Object](https://godoc.org/github.com/d5/tengo/objects#Object) interface. That means 
 
 ### Object Iterface
 
@@ -43,17 +43,17 @@ Equals method should return true if the underlying value is considered to be equ
 Copy() Object
 ```
 
-Copy method should a _new_ copy of the same object. All primitive and composite value types implement this method to return a deep-copy of the value, which is recommended for other user types _(as `copy` builtin function uses this Copy method)_, but, it's not strictly required by the runtime. 
+Copy method should a _new_ copy of the same object. All primitive and composite value types implement this method to return a deep-copy of the value, which is recommended for other user types _(as `copy` builtin function uses this Copy method)_, but, it's not a strict requirement by the runtime.
 
 ### Runtime Types
 
-- Primitive value types: [Int](), [String](), [Float](), [Bool](), [Char](), [Bytes]()
-- Composite value types: [Array](), [Map](), [ImmutableMap]()
-- Functions: [CompiledFunction](), [BuiltinFunction](), [UserFunction]()
-- Iterators: [StringIterator](), [ArrayIterator](), [MapIterator](), [ImmutableMapIterator]()
-- [Error]()
+- Primitive value types: [Int](https://godoc.org/github.com/d5/tengo/objects#Int), [String](), [Float](https://godoc.org/github.com/d5/tengo/objects#Float), [Bool](https://godoc.org/github.com/d5/tengo/objects#ArrayIterator), [Char](https://godoc.org/github.com/d5/tengo/objects#Char), [Bytes](https://godoc.org/github.com/d5/tengo/objects#Bytes)
+- Composite value types: [Array](https://godoc.org/github.com/d5/tengo/objects#Array), [Map](), [ImmutableMap](https://godoc.org/github.com/d5/tengo/objects#ImmutableMap)
+- Functions: [CompiledFunction](https://godoc.org/github.com/d5/tengo/objects#CompiledFunction), [BuiltinFunction](https://godoc.org/github.com/d5/tengo/objects#BuiltinFunction), [UserFunction]()
+- [Iterators](https://godoc.org/github.com/d5/tengo/objects#Iterator): [StringIterator](), [ArrayIterator](https://godoc.org/github.com/d5/tengo/objects#ArrayIterator), [MapIterator](), [ImmutableMapIterator](https://godoc.org/github.com/d5/tengo/objects#ImmutableMapIterator)
+- [Error](https://godoc.org/github.com/d5/tengo/objects#Error)
 - [Undefined]()
-- Other internal objects: [Closure](), [CompiledModule](), [Break](), [Continue](), [ReturnValue]()
+- Other internal objects: [Closure](https://godoc.org/github.com/d5/tengo/objects#Closure), [CompiledModule](https://godoc.org/github.com/d5/tengo/objects#CompiledModule), [Break](https://godoc.org/github.com/d5/tengo/objects#Break), [Continue](https://godoc.org/github.com/d5/tengo/objects#Continue), [ReturnValue]()
 
 ### User Types
 
@@ -61,7 +61,7 @@ To extend
 
 ### Callable Types
 
-If the type implements [Callable]() interface, Tengo runtime will treat the value of such type as if it's fun
+If the type implements [Callable](https://godoc.org/github.com/d5/tengo/objects#Callable) interface, Tengo runtime will treat the value of such type as if it's fun
 
 ```golang
 Call(args ...Object) (ret Object, err error)
