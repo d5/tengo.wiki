@@ -187,7 +187,7 @@ fmt.Println(c.Get("b")) // something like "21:15:27"
 
 ### Indexable Objects
 
-If the type implements [Indexable](https://godoc.org/github.com/d5/tengo/objects#Indexable) interface, it enables dot selector (`value.index`) or indexer (`value[index]`) syntax for its values.
+If the type implements [Indexable](https://godoc.org/github.com/d5/tengo/objects#Indexable) interface, it enables dot selector (`value = object.index`) or indexer (`value = object[index]`) syntax for its values.
 
 ```golang
 type Indexable interface {
@@ -196,27 +196,6 @@ type Indexable interface {
 ```
 
 If the implementation returns an error (`err`), the VM will treat it as a run-time error. Many runtime types such as Map and Array also implement the same interface:
-
-```golang
-func (o *Array) IndexGet(index Object) (res Object, err error) {
-	intIdx, ok := index.(*Int)
-	if !ok {
-		err = ErrInvalidIndexType
-		return
-	}
-
-	idxVal := int(intIdx.Value)
-
-	if idxVal < 0 || idxVal >= len(o.Value) {
-		err = ErrIndexOutOfBounds
-		return
-	}
-
-	res = o.Value[idxVal]
-
-	return
-}
-```
 
 ```golang
 func (o *Map) IndexGet(index Object) (res Object, err error) {
@@ -241,11 +220,33 @@ By convention, Array or Array-like types return `ErrIndexOutOfBounds` error (as 
 
 ### Index-Assignable Objects
 
+If the type implements [IndexAssignable](https://godoc.org/github.com/d5/tengo/objects#IndexAssignable) interface, the values of that type allow assignment using dot selector (`object.index = value`) or indexer (`object[index] = value`) in the assignment statements.
+
 ```golang
 type IndexAssignable interface {
 	IndexSet(index, value Object) error
 }
 ```
+
+Map, Array, and a couple of other runtime types also implement the same interface:
+
+```golang
+func (o *Map) IndexSet(index, value Object) (err error) {
+	strIdx, ok := ToString(index)
+	if !ok {
+		err = ErrInvalidTypeConversion
+		return
+	}
+
+	o.Value[strIdx] = value
+
+	return nil
+}
+```
+
+Array and Map implementation forces the type of index Object (Int and String respectively), but, it's not required behavior by the VM. It is completely okay to take various index types (or to do type coercion) as long as its result is consistent. 
+
+By convention, Array or Array-like types return `ErrIndexOutOfBounds` error (as a runtime error) when the index is invalid (out of the bounds). But, this is not a requirement, and, the type can implement the behavior however it fits.
 
 ## Scripts and Script Variables
 
