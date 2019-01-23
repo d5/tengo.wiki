@@ -138,13 +138,13 @@ fmt.Println(c.Get("b")) // "10000"
 
 ### Callable Types
 
+Any types that implement [Callable](https://godoc.org/github.com/d5/tengo/objects#Callable) interface (in addition to Object interface), values of such types can be used as if they are functions. 
+
 ```golang
 type Callable interface {
 	Call(args ...Object) (ret Object, err error)
 }
 ```
-
-Any types that implement [Callable](https://godoc.org/github.com/d5/tengo/objects#Callable) interface (in addition to Object interface), values of such types can be used as if they are functions. 
 
 To make `Time` a callable value, add Call method to the previous implementation:
 
@@ -183,6 +183,68 @@ if err != nil {
 }
 
 fmt.Println(c.Get("b")) // something like "21:15:27"
+```
+
+### Indexable Objects
+
+If the type implements [Indexable](https://godoc.org/github.com/d5/tengo/objects#Indexable) interface, it enables dot selector (`value.index`) or indexer (`value[index]`) syntax for its values.
+
+```golang
+type Indexable interface {
+	IndexGet(index Object) (value Object, err error)
+}
+```
+
+If the implementation returns an error (`err`), the VM will treat it as a run-time error. Many runtime types such as Map and Array also implement the same interface:
+
+```golang
+func (o *Array) IndexGet(index Object) (res Object, err error) {
+	intIdx, ok := index.(*Int)
+	if !ok {
+		err = ErrInvalidIndexType
+		return
+	}
+
+	idxVal := int(intIdx.Value)
+
+	if idxVal < 0 || idxVal >= len(o.Value) {
+		err = ErrIndexOutOfBounds
+		return
+	}
+
+	res = o.Value[idxVal]
+
+	return
+}
+```
+
+```golang
+func (o *Map) IndexGet(index Object) (res Object, err error) {
+	strIdx, ok := index.(*String)
+	if !ok {
+		err = ErrInvalidIndexType
+		return
+	}
+
+	val, ok := o.Value[strIdx.Value]
+	if !ok {
+		val = UndefinedValue
+	}
+
+	return val, nil
+}
+```
+
+Array and Map implementation forces the type of index Object (Int and String respectively), but, it's not required behavior by the VM. It is completely okay to take various index types (or to do type coercion) as long as its result is consistent. 
+
+By convention, Array or Array-like types return `ErrIndexOutOfBounds` error (as a runtime error) when the index is invalid (out of the bounds), and, Map or Map-like types return `Undefined` value when the key does not exist. But, again this is not a requirement, and, the type can implement the behavior however it fits.
+
+### Index-Assignable Objects
+
+```golang
+type IndexAssignable interface {
+	IndexSet(index, value Object) error
+}
 ```
 
 ## Scripts and Script Variables
