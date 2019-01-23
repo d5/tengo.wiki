@@ -248,6 +248,37 @@ Array and Map implementation forces the type of index Object (Int and String res
 
 By convention, Array or Array-like types return `ErrIndexOutOfBounds` error (as a runtime error) when the index is invalid (out of the bounds). But, this is not a requirement, and, the type can implement the behavior however it fits.
 
+
+### Iterable Objects
+
+Values of the types that implement [Iterable](https://godoc.org/github.com/d5/tengo/objects#Iterable) interface can be used in `for-in` statements (`for key, value in object { ... }`).
+
+```golang
+type Iterable interface {
+	Iterate() Iterator
+}
+```
+
+This Iterate method should return another object that implements [Iterator](https://godoc.org/github.com/d5/tengo/objects#Iterator) interface.
+
+```golang
+Next() bool
+```
+
+Next method should return true if there are more elements to iterate. When used with `for-in` statements, the compiler uses Key and Value methods to populate the current element's key (or index) and value from the object that this iterator represents. The runtime will stop iterating in `for-in` statement when this method returns false. 
+
+```golang
+Key() Object
+```
+
+Key method should return a key (or an index) Object for the current element of the underlying object. It should return the same value until Next method is called again. By convention, iterators for the map or map-like objects returns the String key, and, iterators for array or array-like objects returns the Int index. But, it's not a requirement by the VM.
+
+```golang
+Value() Object
+```
+
+Value method should return a value Object for the current element of the underlying object. It should return the same value until Next method is called again.
+
 ## Scripts and Script Variables
 
 ...
