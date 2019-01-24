@@ -1,0 +1,1 @@
+Moved to https://github.com/d5/tengo/blob/master/docs/builtins.md
