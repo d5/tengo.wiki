@@ -49,7 +49,7 @@ if res := some_func(); is_error(res) {
 
 ## Proposal 1
 
-Some variations of Go 2's [check-handle](https://go.googlesource.com/proposal/+/master/design/go2draft-error-handling-overview.md) syntax: function being the unit scope of error handling
+A little bit similar to Go 2's [check-handle](https://go.googlesource.com/proposal/+/master/design/go2draft-error-handling-overview.md) syntax: function being the unit scope of error handling
 
 ```golang
 myfunc := func() {
