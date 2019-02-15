@@ -79,6 +79,7 @@ Notes:
 - 'check' expression without 'handle' statement in the same function: compile error
 - 'check' expression before 'handle' statement: compile error (lexical)
 - Should allow multiple 'handle' statements in one function? _(Go 2 does)_
+- Edge cases: what if 'handle' statement does some crazy things e.g. imports modules, self-recursion.
 
 Implementation:
 - Compiler compiles the body of 'handle' statement as if it's another function defined in the same function scope. 
