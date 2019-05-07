@@ -36,14 +36,32 @@ f2(1, 2, a...)    // ok: a = 1, b = 2, c = [1, 2, 3]
 Some Examples
 
 ```golang
-each := func(x, f) {
-  for k, v in x { f(k, v) }
+// reduce(collection, reduceFn [, initial])
+reduce := func(x, a...) {
+  if len(a) == 0 { return }
+  } else if len(a) == 1 {
+    return doReduce(x, a[0], undefined)
+  } else {
+    return doReduce(x, a[1], a[2])
+  }
 }
 
-each([1, 2, 3], func(_, v) {
-  print(v)
-})
+doReduce := func(x, f, i) {
+  // ...
+}
 
+// Q: Would be easier if we allow JS-like syntax?
+reduce2 := func(x, f, i) {
+  // 'i' can be skipped: reduce2(x, f)
+  s := is_undefined(i) ? x[0] : i
+  si := is_undefined(i) ? 0 : 1
+  for _, v in x[si:] {
+    f(s, v)
+  }
+}
+```
+
+```golang
 bind := func(f, a...) {
   return func(b...) {
     return f([a..., b...]...)
