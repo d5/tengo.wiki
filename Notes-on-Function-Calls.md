@@ -50,18 +50,18 @@ bind := func(f, a...) {
   }
 }
 
-obj := {
+class1 := {
   n: 0,
   inc: func(self, d) {
     self.n += d
   }
 }
 
-a := new(obj)   // new builtin
-a.inc(10)       // a.n == 10
-a.inc(4)        // a.n == 14
+a := new(class1)   // make instance 'a' of type 'class1' using 'new' builtin (or expression)
+a.inc(10)          // a.n == 10
+a.inc(4)           // a.n == 14
 
-// 'new' builtin will be implemented in Go
+// 'new' will be implemented in Go
 // but it would look like this
 new := func(proto) {
   instance := copy(proto)
@@ -70,5 +70,6 @@ new := func(proto) {
       instance[k] = bind(instance, v)
     }
   }
+  return instance
 }
 ```
