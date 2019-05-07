@@ -61,7 +61,8 @@ a := new(obj)   // new builtin
 a.inc(10)       // a.n == 10
 a.inc(4)        // a.n == 14
 
-// 'new' builtin implementation would look like this
+// 'new' builtin will be implemented in Go
+// but it would look like this
 new := func(proto) {
   instance := copy(proto)
   for k, v in proto {
